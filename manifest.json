@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
+  "slug": "planeta-das-contas",
+  "title": "Planeta das Contas",
+  "author": "Lara Zaffani dos Santos (Nº 18)",
+  "authorClass": "8º A",
   "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "grades": ["Ensino Fundamental 1", "Ensino Fundamental 2"],
+  "tags": ["matemática", "adição", "soma", "cálculo mental", "espaço"],
+  "description": "Jogo espacial em que o jogador ajuda um foguete a viajar pelos planetas resolvendo 8 contas de adição com dificuldade progressiva.",
+  "instructions": "Leia a conta de mais no visor e clique no botão com o resultado correto. Acerte pelo menos 4 das 8 rodadas para pousar no Planeta das Contas.",
+  "duration": "2-3 min",
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-12-04"
 }

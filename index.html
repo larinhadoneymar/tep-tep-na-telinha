@@ -1,48 +1,85 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planeta das Contas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container-jogo" id="app">
+    <!-- Cabeçalho com título, progresso e pontos -->
+    <header class="cabecalho">
+      <div class="titulo-area">
+        <span class="icone-foguete" aria-hidden="true">🚀</span>
+        <h1>Planeta das Contas</h1>
       </div>
+      <div class="placar">
+        <span id="texto-rodada">Rodada 1 de 8</span>
+        <span class="separador">•</span>
+        <span id="texto-pontos">Pontos: 0</span>
+      </div>
+    </header>
+
+    <!-- Barra visual da viagem do foguete entre os planetas -->
+    <div class="trilha-espacial" aria-label="Progresso da viagem espacial">
+      <div class="barra-progresso" id="barra-progresso"></div>
+      <span class="planeta-destino" aria-hidden="true">🪐</span>
     </div>
 
-    <script src="game.js"></script>
-  </body>
+    <!-- Tela inicial do jogo -->
+    <section id="tela-inicio" class="tela ativa">
+      <div class="cartao-espacial">
+        <h2>Missão: Adição Espacial!</h2>
+        <p>Ajude o foguete a viajar pelos planetas resolvendo <strong>8 contas de mais</strong>.</p>
+        <p class="dica-inicio">Acerte pelo menos <strong>4 contas</strong> para completar a missão!</p>
+        <button id="btn-comecar" class="btn-principal" type="button">Decolar! 🚀</button>
+      </div>
+    </section>
+
+    <!-- Tela principal onde as contas acontecem -->
+    <section id="tela-jogo" class="tela" hidden>
+      <div class="cartao-espacial">
+        <p class="instrucao-rodada" id="nivel-texto">Nível 1: Aquecimento</p>
+        
+        <!-- Visor com a conta de mais -->
+        <div class="visor-conta" aria-live="polite">
+          <span id="numero-1">2</span>
+          <span class="sinal-mais">+</span>
+          <span id="numero-2">3</span>
+          <span class="sinal-igual">=</span>
+          <span class="interrogacao">?</span>
+        </div>
+
+        <!-- Grade com os 4 botões de resposta -->
+        <div class="grade-opcoes" id="grade-opcoes" role="group" aria-label="Opções de resposta">
+          <!-- Os botões serão criados pelo game.js -->
+        </div>
+
+        <!-- Caixa de explicação após clicar em uma resposta -->
+        <div id="caixa-feedback" class="caixa-feedback" hidden aria-live="polite">
+          <p id="texto-feedback" class="texto-feedback"></p>
+          <p id="explicacao-feedback" class="explicacao-feedback"></p>
+          <button id="btn-proxima" class="btn-principal" type="button">Próxima Conta ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela final com resultado -->
+    <section id="tela-fim" class="tela" hidden>
+      <div class="cartao-espacial">
+        <div id="icone-final" class="icone-final" aria-hidden="true">🏆</div>
+        <h2 id="titulo-final">Missão Cumprida!</h2>
+        <p id="mensagem-final" class="mensagem-final"></p>
+        <div class="resumo-final">
+          <p><strong>Acertos:</strong> <span id="acertos-finais">0</span> de 8</p>
+          <p><strong>Pontuação total:</strong> <span id="pontos-finais">0</span></p>
+        </div>
+        <button id="btn-jogar-novamente" class="btn-principal" type="button">Jogar de Novo 🔄</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>
